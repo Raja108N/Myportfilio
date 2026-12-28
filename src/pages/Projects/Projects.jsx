@@ -1,3 +1,8 @@
+import project1 from "@/assets/images/project1-web.jpg";
+import project2 from "@/assets/images/project2-web.jpg";
+import project3 from "@/assets/images/project3-web.jpg";
+import project4 from "@/assets/images/project4-web.jpg";
+import project5 from "@/assets/images/project5-web.jpg";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ReactLenis } from "lenis/react";
 import PropTypes from "prop-types";
@@ -9,19 +14,19 @@ const projects = [
     description:
       "A Django-based platform for cybersecurity support with secure booking, admin dashboard, PDF/ICS generation, and MySQL backend.",
     src: "cyberclinic.jpg",
-    link: "https://i.postimg.cc/RV1VZgtf/project1.png",
+    link: project1,
     color: "#7dd3fc",
-    githubLink: "https://github.com/yourusername/universitycyber",
-    liveLink: "https://universitycyber.uk",
+    githubLink: "",
+    liveLink: "",
   },
   {
     title: "OrionEngine Ensemble",
     description:
       "A collaborative CRUD web app for population reports using Node.js, Express.js, PUG, and MySQL. Built with Agile Scrum and Docker deployment.",
     src: "orion.jpg",
-    link: "https://i.postimg.cc/XvqVx3zc/project2.jpg",
+    link: project2,
     color: "#5196fd",
-    githubLink: "https://github.com/yourusername/orionengine",
+    githubLink: "",
     liveLink: "",
   },
   {
@@ -29,7 +34,7 @@ const projects = [
     description:
       "Java application for comparing historical share prices using Clean Architecture. Built with JavaFX/Swing and stores data locally in SQLite/JSON.",
     src: "shareprice.jpg",
-    link: "https://i.postimg.cc/h4dtHDP2/project3.png",
+    link: project3,
     color: "#8f89ff",
     githubLink: "",
     liveLink: "",
@@ -40,9 +45,9 @@ const projects = [
     description:
       "Fully responsive restaurant website using HTML, SCSS, and JavaScript. Includes dynamic opening hours, booking, and menu features.",
     src: "restaurant.jpg",
-    link: "https://i.postimg.cc/0jRP8S2c/project4.png",
+    link: project4,
     color: "#ed649e",
-    githubLink: "https://github.com/yourusername/rocamangal_website",
+    githubLink: "",
     liveLink: "https://rocamangal.com",
   },
   {
@@ -50,10 +55,10 @@ const projects = [
     description:
       "A clean and modern developer portfolio built with React, Tailwind CSS, and Framer Motion to showcase skills, projects, and education.",
     src: "portfolio.jpg",
-    link: "https://i.postimg.cc/jj3jrC7F/project5.png",
+    link: project5,
     color: "#38bdf8",
-    githubLink: "https://github.com/seraprogrammer/portfolio",
-    liveLink: "https://kushwahraja.dev",
+    githubLink: "https://github.com/Raja108N/Myportfilio",
+    liveLink: "https://myportfilio-kappa.vercel.app",
   },
 ];
 
@@ -206,6 +211,7 @@ function Card({
             <div className="mt-4 md:mt-auto pt-4">
               <div className="w-full h-[1px] bg-gray-800 mb-4 md:mb-6" />
               <div className="flex items-center gap-4">
+                {githubLink && (
                 <motion.a
                   href={githubLink}
                   target="_blank"
@@ -221,6 +227,8 @@ function Card({
                     Code
                   </span>
                 </motion.a>
+                )}
+                {liveLink && (
                 <motion.a
                   href={liveLink}
                   target="_blank"
@@ -238,6 +246,7 @@ function Card({
                     Live
                   </span>
                 </motion.a>
+                )}
               </div>
             </div>
           </div>

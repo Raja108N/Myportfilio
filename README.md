@@ -16,7 +16,7 @@ Welcome to my **developer portfolio**! This website presents my skills, educatio
 
 ## 🚀 Live Demo
 
-👉 Visit here: [**kushwahraja.dev**](https://kushwahraja.dev)
+👉 Visit here: [**myportfilio-kappa.vercel.app**](https://myportfilio-kappa.vercel.app)
 
 ---
 

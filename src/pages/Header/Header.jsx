@@ -1,30 +1,43 @@
-import React, { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
-  FaHome,
-  FaLaptopCode,
-  FaUser,
+  FaBars,
   FaBriefcase,
-  FaGraduationCap,
   FaCode,
   FaEnvelope,
-  FaBars,
+  FaGraduationCap,
+  FaHome,
+  FaLaptopCode,
+  FaMoon,
+  FaSun
 } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 
 export default function Header() {
   const location = useLocation();
-  const [activeLink, setActiveLink] = useState(() => {
-    const path = location.pathname.substring(1) || "home";
-    return path;
-  });
+  const activeLink = location.pathname.substring(1) || "home";
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [windowWidth, setWindowWidth] = useState(window.innerWidth);
+  const [darkMode, setDarkMode] = useState(() => {
+    return localStorage.theme === "dark" ||
+      (!("theme" in localStorage) &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+  });
 
   useEffect(() => {
     const handleResize = () => setWindowWidth(window.innerWidth);
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
   }, []);
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add("dark");
+      localStorage.setItem("theme", "dark");
+    } else {
+      document.documentElement.classList.remove("dark");
+      localStorage.setItem("theme", "light");
+    }
+  }, [darkMode]);
 
   const navLinks = [
     { id: "home", icon: FaHome, text: "Home", path: "/" },
@@ -53,23 +66,27 @@ export default function Header() {
             {/* Mobile Menu Button */}
             <div className="flex justify-between items-center md:hidden px-2">
               <Link to="/" className="text-white font-bold">Portfolio</Link>
-              <button 
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-white p-2"
-              >
-                <FaBars />
-              </button>
+              <div className="flex gap-2">
+                <button onClick={() => setDarkMode(!darkMode)} className="text-white">
+                  {darkMode ? <FaSun /> : <FaMoon />}
+                </button>
+                <button 
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="text-white p-2"
+                >
+                  <FaBars />
+                </button>
+              </div>
             </div>
 
             {/* Navigation Links */}
-            <div className={`${isMenuOpen ? 'block' : 'hidden'} md:block`}>
+            <div className={`${isMenuOpen ? 'block' : 'hidden'} md:flex md:items-center md:justify-between`}>
               <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-1 lg:gap-2 py-4 md:py-0">
                 {navLinks.map(({ id, icon: Icon, text, path }) => (
                   <Link
                     key={id}
                     to={path}
                     onClick={() => {
-                      setActiveLink(id);
                       setIsMenuOpen(false);
                     }}
                     className={`px-3 py-2 md:py-1.5 rounded-lg md:rounded-full text-sm font-medium
@@ -90,6 +107,16 @@ export default function Header() {
                     <span className="inline">{text}</span>
                   </Link>
                 ))}
+              </div>
+              {/* Desktop Toggle */}
+              <div className="hidden md:block ml-4">
+                <button
+                  onClick={() => setDarkMode(!darkMode)}
+                  className="text-white p-2 rounded-full hover:bg-white/10 transition"
+                  title="Toggle Theme"
+                >
+                  {darkMode ? <FaSun /> : <FaMoon />}
+                </button>
               </div>
             </div>
           </nav>
