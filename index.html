@@ -7,7 +7,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Rajababu Kushwaha, software engineer in London</title>
   <meta name="description" content="I build booking and operations software for restaurants and collection rounds." />
-  <meta name="theme-color" content="#0c0c0e" />
+  <meta name="theme-color" content="#0d1017" />
+  <script>
+    // Choose the theme before the page is drawn: the saved choice, else the device's setting.
+    try {
+      var theme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.dataset.theme = theme;
+      if (theme === "light") document.querySelector('meta[name="theme-color"]').content = "#f5f7fb";
+    } catch (e) {}
+  </script>
   <link rel="shortcut icon" href="./src/assets/images/favicon.ico" type="image/x-icon">
 </head>
 

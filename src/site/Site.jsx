@@ -10,6 +10,7 @@ import { useLocation } from "react-router-dom";
 import { commits, contact, projects, skills, slides } from "./data";
 import { Opening, Profiles, ProjectSheet, Reel, viewers } from "./overlays";
 import Window from "./Window";
+import ThemeToggle from "./ThemeToggle";
 import Hero from "./Hero";
 import { Decode, ReadBar, Ticker, useSpotlight } from "./fx";
 
@@ -103,6 +104,7 @@ function Navbar({ viewer, onSwitch }) {
       {nav.map(([id, label]) => (
         <button type="button" key={id} onClick={() => goTo(id)}>{label}</button>
       ))}
+      <ThemeToggle />
       <button type="button" className={`avatar small ${viewer}`} onClick={onSwitch} title="Switch branch">
         <span className="sr">Switch branch. Reading as {viewers.find((v) => v.id === viewer).name}</span>
         <span aria-hidden="true">{viewer === "guest" ? "main" : viewer.slice(0, 3)}</span>
